@@ -2,6 +2,15 @@
 
 A real-time betting game built with **ASP.NET Core (.NET 10)**, **React**, and **TypeScript**. Players select blocks on a 5 × 5 grid, place a stake, and follow a moving arrow while the server calculates bet outcomes.
 
+
+## Assessment documentation
+
+- [Architecture note and technical roadmap](ARCHITECTURE.md) — scaling, failures, trade-offs, risks, and leadership priorities.
+- [Clean-machine execution guide](EXECUTION_GUIDE.md) — prerequisites, commands, expected behavior, tests, and troubleshooting.
+- [AI engineering note](AI_ENGINEERING.md) — AI-assisted development and team review standards.
+
+**Backend stack choice:** The assignment prefers Java/JVM, but this slice uses C# / ASP.NET Core because it is my strongest backend stack. This let me spend the assessment time on the game rules, concurrency, tests, and a working end-to-end implementation. The frontend uses React and TypeScript as requested.
+
 ## Features
 
 - Live 5 × 5 game board with a moving arrow and changing block multipliers
@@ -37,7 +46,6 @@ ArrowChasing/
 └── arrow-chasing-client/          # React + TypeScript frontend
 ```
 
-> Project directory names may differ slightly depending on the local solution layout.
 
 ## Prerequisites
 

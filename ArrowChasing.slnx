@@ -23,6 +23,8 @@
   <Folder Name="/Solution Items/">
     <File Path=".gitignore" />
     <File Path="AI_ENGINEERING.md" />
+    <File Path="ARCHITECTURE.md" />
+    <File Path="EXECUTION_GUIDE.md" />
     <File Path="README.md" />
   </Folder>
   <Project Path="ArrowChasing.Api/ArrowChasing.Api.csproj" />
