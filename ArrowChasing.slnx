@@ -1,0 +1,31 @@
+<Solution>
+  <Folder Name="/Frontend/">
+    <File Path="arrow-chasing-client/eslint.config.js" />
+    <File Path="arrow-chasing-client/index.html" />
+    <File Path="arrow-chasing-client/package-lock.json" />
+    <File Path="arrow-chasing-client/package.json" />
+    <File Path="arrow-chasing-client/README.md" />
+    <File Path="arrow-chasing-client/tsconfig.app.json" />
+    <File Path="arrow-chasing-client/tsconfig.json" />
+    <File Path="arrow-chasing-client/tsconfig.node.json" />
+    <File Path="arrow-chasing-client/vite.config.ts" />
+  </Folder>
+  <Folder Name="/Frontend/src/">
+    <File Path="arrow-chasing-client/src/App.css" />
+    <File Path="arrow-chasing-client/src/App.tsx" />
+    <File Path="arrow-chasing-client/src/index.css" />
+    <File Path="arrow-chasing-client/src/main.tsx" />
+  </Folder>
+  <Folder Name="/Frontend/src/assets/">
+    <File Path="arrow-chasing-client/src/assets/react.svg" />
+    <File Path="arrow-chasing-client/src/assets/vite.svg" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="ArrowChasing.Api/ArrowChasing.Api.csproj" />
+  <Project Path="ArrowChasing.Core/ArrowChasing.Core.csproj" />
+  <Project Path="ArrowChasing.IntegrationTests/ArrowChasing.IntegrationTests.csproj" />
+  <Project Path="ArrowChasing.UnitTests/ArrowChasing.UnitTests.csproj" />
+</Solution>

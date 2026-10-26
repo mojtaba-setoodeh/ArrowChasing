@@ -1,0 +1,301 @@
+
+/* ========================================
+   General Layout
+======================================== */
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.game {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #e5e7eb;
+}
+
+.game h1 {
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.game > p {
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ========================================
+   Game Grid
+======================================== */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 650px;
+  margin: 30px auto;
+}
+
+.block {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 8px;
+
+  background-color: #374151;
+  color: white;
+  border: 2px solid #4b5563;
+  border-radius: 12px;
+
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.block:hover {
+  border-color: #93c5fd;
+  transform: scale(1.03);
+}
+
+/* Selected blocks stay green while the bet is active. */
+.block.selected {
+  background-color: #16a34a;
+  color: white;
+  border-color: #15803d;
+}
+
+/* ========================================
+   Winning Animation
+======================================== */
+
+/*
+  A winning block blinks continuously
+  while the bet is still active.
+*/
+
+@keyframes winning-blink {
+  0%,
+  100% {
+    background-color: #16a34a;
+  }
+
+  50% {
+    background-color: #bbf7d0;
+  }
+}
+
+.block.blink {
+  animation: winning-blink 0.6s ease-in-out infinite;
+  border-color: #15803d;
+}
+
+/* ========================================
+   Arrow
+======================================== */
+
+.arrow {
+  font-size: 32px;
+  line-height: 1;
+  color: #facc15;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* ========================================
+   Betting Controls
+======================================== */
+
+.bet-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  max-width: 440px;
+  margin: 28px auto;
+  padding: 24px;
+
+  background-color: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 14px;
+}
+
+.bet-controls label {
+  font-weight: 600;
+}
+
+.bet-controls input {
+  width: 100%;
+  max-width: 250px;
+  box-sizing: border-box;
+  padding: 12px;
+
+  background-color: #111827;
+  color: white;
+  border: 1px solid #6b7280;
+  border-radius: 8px;
+
+  font-size: 16px;
+  text-align: center;
+}
+
+.bet-controls input:focus {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+
+.bet-controls p {
+  margin: 4px 0;
+  text-align: center;
+}
+
+.bet-controls button {
+  width: 100%;
+  max-width: 250px;
+  padding: 13px 20px;
+
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: background-color 0.15s ease;
+}
+
+.bet-controls button:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+.bet-controls button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.bet-error {
+  color: #fca5a5;
+  font-weight: 500;
+}
+
+/* ========================================
+   Confirmed Bets and Results
+======================================== */
+
+.bet-results {
+  max-width: 700px;
+  margin: 36px auto;
+}
+
+.bet-results h2 {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.confirmed-bet {
+  margin-bottom: 20px;
+  padding: 22px;
+
+  background-color: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 14px;
+}
+
+.confirmed-bet h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  color: #93c5fd;
+}
+
+.confirmed-bet p {
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+.confirmed-bet ul {
+  margin: 16px 0;
+  padding-left: 24px;
+}
+
+.confirmed-bet li {
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.bet-summary {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #4b5563;
+}
+
+.bet-summary strong {
+  color: #86efac;
+}
+
+/* ========================================
+   Accessibility
+======================================== */
+
+.block:focus-visible,
+.bet-controls button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block.blink {
+    animation: none;
+    background-color: #16a34a;
+  }
+
+  .block,
+  .bet-controls button {
+    transition: none;
+  }
+}
+
+/* ========================================
+   Responsive Layout
+======================================== */
+
+@media (max-width: 600px) {
+  .game {
+    padding: 18px 12px;
+  }
+
+  .grid {
+    gap: 6px;
+  }
+
+  .block {
+    padding: 4px;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+
+  .arrow {
+    font-size: 23px;
+  }
+
+  .bet-controls {
+    padding: 18px;
+  }
+
+  .confirmed-bet {
+    padding: 16px;
+  }
+}

@@ -1,0 +1,6 @@
+@ArrowChasing.Api_HostAddress = http://localhost:5053
+
+GET {{ArrowChasing.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
